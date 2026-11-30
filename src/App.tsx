@@ -68,10 +68,8 @@ export function App({ offlineStatus = 'loading' }: { offlineStatus?: 'loading' |
       {flow.screen === 'selection' ? <>
         <section className="intro"><p className="eyebrow">{t.eyebrow}</p><h1>{t.headline.split('\n').map((line, i) => <span key={line} className={i ? 'muted-heading' : ''}>{line}</span>)}</h1><p className="intro-text">{t.intro}</p></section>
         <section aria-labelledby="scenario-heading" className="scenario-section"><div className="section-heading"><h2 id="scenario-heading">{t.choose}</h2><span>01 / 02</span></div>
-          <div className="scenario-grid">{scenarios.map(s => <button key={s.id} className={`scenario-card card-${s.id}`} onClick={() => dispatch({ type: 'choose', scenarioId: s.id })}>
-            <div className="card-topline"><span>{t.scenario} {s.number}</span><span>{s.steps.length} {t.steps}</span></div>
-            <div className="card-visual"><Illustration name={s.illustration}/></div>
-            <div className="card-copy"><h3>{s.name[lang]}</h3><p>{s.summary[lang]}</p></div><div className="card-link"><span>{t.open}</span><Icon name="arrow"/></div>
+          <div className="scenario-grid">{scenarios.map(s => <button key={s.id} className="scenario-card scenario-title-card" onClick={() => dispatch({ type: 'choose', scenarioId: s.id })}>
+            <h3>{s.name[lang]}</h3>
           </button>)}</div>
         </section>
         <aside className="study-note"><Icon name="shield" size={24}/><div><p>{t.studyNote}</p><p className="secondary-text">{t.privacy}</p></div></aside>

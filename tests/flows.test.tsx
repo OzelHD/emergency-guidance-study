@@ -29,13 +29,13 @@ for (const scenario of scenarios) for (const language of ['de', 'en'] as const) 
     await act(async () => { view = create(createElement(App, { offlineStatus: 'ready' }), { createNodeMock: () => ({ focus() {}, showModal() {}, close() {} }) }); });
     const t = interfaceText[language];
     if (language === 'en') await click(view, 'EN · English');
-    const card = view.root.findAllByType('button').find(b => textOf(b).includes(scenario.name[language]) && textOf(b).includes(t.open));
+    const card = view.root.findAllByType('button').find(b => textOf(b) === scenario.name[language]);
     assert.ok(card);
     await act(async () => { card.props.onClick(); });
     assert.equal(textOf(view.root.findByType('h1')), scenario.warning[language]);
     await click(view, t.back);
     assert.equal(view.root.findAllByType('h3').length, 2);
-    await act(async () => { view.root.findAllByType('button').find(b => textOf(b).includes(scenario.name[language]) && textOf(b).includes(t.open))!.props.onClick(); });
+    await act(async () => { view.root.findAllByType('button').find(b => textOf(b) === scenario.name[language])!.props.onClick(); });
     await click(view, t.themeDark);
     assert.equal(document.documentElement.dataset.theme, 'dark');
     await click(view, t.start);

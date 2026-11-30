@@ -7,6 +7,8 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media(forced-colors:active){.scenario-card,.guidance-card,.language-control,.button{border:1px solid ButtonText}.progress-track .filled{background:Highlight}.scene-area{fill:Canvas}.illustration{color:CanvasText}.brand-mark{border:1px solid ButtonText}}
 .simulation-label{padding:8px 0;line-height:1.5}.simulation-label>svg{flex-shrink:0}
+.scenario-title-card{min-height:140px;padding:28px;justify-content:center}
+.scenario-title-card h3{font-size:26px;font-weight:600;letter-spacing:-.7px}
 
 /* The active guide has exactly three rows and always fits the viewport. */
 html[data-flow="steps"],html[data-flow="steps"] body{overflow:hidden;overscroll-behavior:none}
