@@ -43,7 +43,7 @@ Prepare the physical route and destination and explain them before opening the w
 
 The first-page scenario cards show only their titles, without scenario descriptions, illustrations, step counts or extra link text. Scenario context first appears after a participant selects a title.
 
-The warning screens have no “Vor dem Start / Before you start” box. The route setup remains recorded in the scenario configuration and this documentation for the facilitator.
+The warning cards contain only the illustration and warning title. There is no description, expandable scenario/alert section, pre-start box or exercise note. The complete source scripts and route setup remain recorded in the scenario configuration and this documentation for the facilitator.
 
 After completion, **Neuen Durchgang starten / Start a new session** returns to selection and resets language to German and theme to light for a consistent initial state. A page reload also resets flow and preferences. Language and theme controls are available on selection, warning and completion screens. The completion screen allows reviewing the last step. Native browser Back is not used as step navigation.
 
@@ -63,7 +63,7 @@ Run `npm run build`, then upload the contents of `dist/` to any HTTPS static hos
 
 The production build generates `dist/sw.js` with a revisioned cache containing the complete app shell and all generated assets. **Wait until the footer says “Offline verfügbar / Available offline” after the first online load** before disconnecting. Subsequent reloads and both languages/scenarios work from this cache. HTTPS (or localhost) and a browser supporting service workers are required.
 
-For updates: publish the complete new `dist/` together. The new worker installs its own asset cache and waits until existing app tabs close before activation, so a session is not forcibly updated midway. Close all tabs and reopen online to receive the new release. Unregister the worker and clear this site's cache in browser developer tools when intentionally removing offline data.
+For updates: publish the complete new `dist/` together. The new worker installs its complete asset cache and activates automatically. Once the app detects a new controlling worker, it refreshes at scenario selection. If a participant has already selected a scenario, the current session remains intact and the refresh waits until they return to selection. First-time offline installation does not reload the page. Browsers still running a release from before this updater was added may need to reload once, wait a few seconds for the new worker to install, then reload again. Unregister the worker and clear this site's cache in browser developer tools when intentionally removing offline data.
 
 The only persistent client storage is the browser's offline app-file cache. Participant progress and theme/language preferences are held in memory and are not saved or sent. Static hosting may retain ordinary server access logs; this app does not control the host's logging policy.
 

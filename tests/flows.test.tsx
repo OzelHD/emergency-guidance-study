@@ -26,7 +26,8 @@ async function click(renderer: ReactTestRenderer, label: string) {
 for (const scenario of scenarios) for (const language of ['de', 'en'] as const) {
   test(`${scenario.id}: focused guide in ${language}, completion, review and reset`, async () => {
     let view!: ReactTestRenderer;
-    await act(async () => { view = create(createElement(App, { offlineStatus: 'ready' }), { createNodeMock: () => ({ focus() {}, showModal() {}, close() {} }) }); });
+    const updateScreens: string[] = [];
+    await act(async () => { view = create(createElement(App, { offlineStatus: 'ready', onScreenChange: screen => { updateScreens.push(screen); } }), { createNodeMock: () => ({ focus() {}, showModal() {}, close() {} }) }); });
     const t = interfaceText[language];
     if (language === 'en') await click(view, 'EN · English');
     const card = view.root.findAllByType('button').find(b => textOf(b) === scenario.name[language]);
@@ -34,6 +35,9 @@ for (const scenario of scenarios) for (const language of ['de', 'en'] as const) 
     await act(async () => { card.props.onClick(); });
     assert.equal(textOf(view.root.findByType('h1')), scenario.warning[language]);
     assert.equal(view.root.findAllByProps({ className: 'setup-note' }).length, 0);
+    assert.equal(textOf(view.root.findByProps({ className: 'guidance-card warning-card' })), scenario.warning[language]);
+    assert.equal(view.root.findAllByType('details').length, 0);
+    assert.equal(view.root.findAllByProps({ className: 'pace-note' }).length, 0);
     await click(view, t.back);
     assert.equal(view.root.findAllByType('h3').length, 2);
     await act(async () => { view.root.findAllByType('button').find(b => textOf(b) === scenario.name[language])!.props.onClick(); });
@@ -88,12 +92,15 @@ for (const scenario of scenarios) for (const language of ['de', 'en'] as const) 
     assert.equal(view.root.findAllByType('header').length, 1);
     assert.equal(view.root.findAllByType('footer').length, 1);
     assert.equal(document.documentElement.dataset.flow, 'complete');
+    assert.equal(updateScreens.at(-1), 'complete');
+    assert.ok(updateScreens.includes('steps'));
     await click(view, t.review);
     assert.equal(textOf(view.root.findByType('h1')), scenario.steps.at(-1)!.title[language]);
     await click(view, t.next);
     await click(view, t.themeLight);
     await click(view, t.themeDark);
     await click(view, t.restart);
+    assert.equal(updateScreens.at(-1), 'selection');
     assert.equal(document.documentElement.lang, 'de');
     assert.equal(document.documentElement.dataset.theme, 'light');
     assert.equal(view.root.findAllByType('h3').length, 2);

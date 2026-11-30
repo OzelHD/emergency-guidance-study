@@ -6,7 +6,7 @@ Current revision: **01.12.2026**. This document describes a controlled classroom
 
 The current authority is the user's revised scenario text supplied on 30.11.2026, the subsequent annotated room drawing with the lift, and the explicit clarification that **both scenarios lead upstairs**. The simulated landslide comes from the lift. This supersedes the earlier right-turn route away from the stairs while preserving the five-action scripts.
 
-The original `human_centered_security_thingie.pdf` remains background research. Its draft alert messages are not certified Alertswiss messages. The app presents the supplied scenario context, sample alert event and five general recommendations in a collapsed section on the warning screen, separate from the five-action participant sequence. Empty municipality and time placeholders are omitted rather than populated with invented values.
+The original `human_centered_security_thingie.pdf` remains background research. Its draft alert messages are not certified Alertswiss messages. The supplied scenario context, sample alert event and five general recommendations remain in the source configuration for the study team. At the author's request, they are no longer displayed: the warning card contains only its illustration and title, with Back and Start controls below. Empty municipality and time placeholders are omitted rather than populated with invented values.
 
 ## Five-action participant scripts
 

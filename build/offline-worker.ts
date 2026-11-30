@@ -8,6 +8,9 @@ self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).the
   // Fetch this release's assets afresh; never mix a new bundle with cached HTML.
   await cache.addAll(ASSETS.map(path => new Request(new URL(path, ROOT).href, { cache: 'reload' })));
   await cache.put(new URL('./index.html', ROOT).href, new Response(HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+  // Activate the complete release even while older app tabs remain open.
+  // Clients refresh only at scenario selection, never during a guide.
+  await self.skipWaiting();
 })));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('stepwise-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {

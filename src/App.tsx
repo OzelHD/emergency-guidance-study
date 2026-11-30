@@ -7,7 +7,7 @@ import { StudyMap } from './components/StudyMap';
 import { Icon } from './components/Icon';
 import { flowReducer } from './state';
 
-export function App({ offlineStatus = 'loading' }: { offlineStatus?: 'loading' | 'ready' | 'failed' }) {
+export function App({ offlineStatus = 'loading', onScreenChange }: { offlineStatus?: 'loading' | 'ready' | 'failed'; onScreenChange?: (screen: string) => void }) {
   const [lang, setLang] = useState<Language>('de');
   const [dark, setDark] = useState(false);
   const [flow, dispatch] = useReducer(flowReducer, { screen: 'selection' });
@@ -31,6 +31,7 @@ export function App({ offlineStatus = 'loading' }: { offlineStatus?: 'loading' |
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [flow]);
   useEffect(() => { if (infoOpen) dialogRef.current?.showModal(); else dialogRef.current?.close(); }, [infoOpen]);
+  useEffect(() => { onScreenChange?.(flow.screen); }, [flow.screen, onScreenChange]);
   function restart() { setLang('de'); setDark(false); dispatch({ type: 'reset' }); }
 
   if (flow.screen === 'steps' && scenario) {
@@ -75,11 +76,11 @@ export function App({ offlineStatus = 'loading' }: { offlineStatus?: 'loading' |
         <aside className="study-note"><Icon name="shield" size={24}/><div><p>{t.studyNote}</p><p className="secondary-text">{t.privacy}</p></div></aside>
       </> : scenario && <>
         <div className="guidance-topline"><span className="scenario-tag">{scenario.name[lang]}</span><span>{flow.screen === 'warning' ? t.situation : t.finishedEyebrow}</span></div>
-        {flow.screen === 'warning' && <article className="guidance-card warning-card"><div className="warning-label"><Icon name="warning" size={19}/>{t.warning}</div><div className="warning-visual"><Illustration name={scenario.illustration}/></div><h1>{scenario.warning[lang]}</h1><p className="warning-description">{scenario.info[lang]}</p><details className="scenario-details"><summary>{t.scenarioDetails}</summary><h2>{t.situation}</h2><ul>{scenario.context.map((line, index) => <li key={index}>{line[lang]}</li>)}</ul><h2>{t.alertExample}</h2><h3>{scenario.alert.title[lang]}</h3><p>{scenario.alert.event[lang]}</p><h3>{t.recommendations}</h3><ul>{scenario.alert.recommendations.map((line, index) => <li key={index}>{line[lang]}</li>)}</ul></details><p className="simulation-explanation">{t.studyContext}</p></article>}
+        {flow.screen === 'warning' && <article className="guidance-card warning-card"><div className="warning-visual"><Illustration name={scenario.illustration}/></div><h1>{scenario.warning[lang]}</h1></article>}
         {flow.screen === 'complete' && <article className="guidance-card complete-card"><Illustration name="complete"/><p className="eyebrow">{t.finishedEyebrow}</p><h1>{t.finished}</h1><p>{t.finishedText}</p><p className="completion-note"><Icon name="info" size={18}/>{t.notAllClear}</p></article>}
         <nav className="flow-navigation" aria-label={t.navigation}>
           {flow.screen === 'complete' ? <><button className="button secondary" onClick={() => dispatch({ type: 'review', count: scenario.steps.length })}><Icon name="back"/>{t.review}</button><button className="button primary" onClick={restart}>{t.restart}<Icon name="restart"/></button></> : <><button className="button secondary" onClick={() => dispatch({ type: 'back' })}><Icon name="back"/>{t.back}</button><button className="button primary" onClick={() => dispatch({ type: 'start' })}>{t.start}<Icon name="arrow"/></button></>}
-        </nav><p className="pace-note">{t.stop}</p>
+        </nav>{flow.screen === 'complete' && <p className="pace-note">{t.stop}</p>}
       </>}
     </main>
     <footer className="site-footer"><span>{t.footer}</span><div className="footer-actions"><span className="offline-status" role="status"><Icon name="offline" size={16}/>{offlineStatus === 'ready' ? t.offlineReady : offlineStatus === 'failed' ? t.offlineFailed : t.offlineLoading}</span><button className="text-button" onClick={() => setInfoOpen(true)}>{t.info}<Icon name="info" size={16}/></button></div></footer>
