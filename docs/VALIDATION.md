@@ -1,14 +1,20 @@
 # Validation / Prüfung
 
-Checked 10.11.2026 on Windows with Node.js 22.17.0.
+Checked 30.11.2026 on Windows with Node.js 22.17.0. Earlier dated sections below describe prior revisions; the current scenarios both have five steps.
 
 ## Automated
 
-- `npm run build`: passed strict TypeScript compilation and Vite production build. Approximately 77 kB gzipped application JavaScript and 3.4 kB gzipped CSS. No runtime dependencies besides React and React DOM.
-- `npm test`: all **7 tests passed**. Four rendered-component tests cover the entire landslide/flood flow in DE and EN, setup navigation, theme persistence, dynamic progress, completion, final-step review, reset defaults and study information. Every active step is checked for Back and Next buttons, the correct number of bar segments and filled segments, and the absence of the header, footer, information dialog and extra notices. Back is checked from each step, including returning to the warning from step one. Two tests cover bilingual content invariants and invalid navigation transitions. One regression test exercises offline installation, activation, old-cache cleanup and offline responses across a release update.
+- `npm run build`: passed strict TypeScript compilation and Vite production build. Approximately 79 kB gzipped application JavaScript and 4.3 kB gzipped CSS. No runtime dependencies besides React and React DOM.
+- `npm test`: all **8 tests passed**. Four rendered-component tests cover both five-step scenarios in DE and EN, setup navigation, theme persistence, dynamic progress, completion, final-step review, reset defaults and study information. Every active step is checked for Back/Next buttons, correct segment counts/fill, and absence of the header, footer, dialog and extra notices. Back is checked from each step. Step four is checked for the translated classroom map and accessible route description. Additional tests cover bilingual content invariants, exact German action wording/order from the supplied scripts, invalid navigation transitions, and offline release updates.
 - The test renderer emits its upstream deprecation notice; tests pass. These component tests do not replace browser, assistive-technology or participant evaluation.
 
 ## Browser checks
+
+### Five-step scripts and classroom map, 30.11.2026
+
+Both complete five-step scenarios were checked in German and English at 320 × 568, 390 × 844 and 568 × 320: **60 layout checks passed**. No document overflow or clipped instruction copy was found, both navigation buttons remained visible, Next stayed at least 1.8 times as wide as Back, and progress used five segments. The room map was visually checked in light and dark mode. The English hallway label was adjusted to stay clear of the stairs. The map shows the lower-right room exit and right turn away from the stairs to the confirmed meeting-point side. The German flood context and all sample warning recommendations were expanded and checked in the browser. No siren or other sound plays. The mobile preview image now shows step four's map.
+
+### Earlier browser checks
 
 - Checked desktop selection and phone layouts at 390 × 844 and 320 × 740. At 320 px the document width remained within the viewport; all three header controls measured 44 × 44 CSS px after the final adjustment.
 - Visually checked light and dark instruction screens. Local SVGs render and the primary instruction remains prominent.

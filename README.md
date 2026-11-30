@@ -28,12 +28,14 @@ The production preview is normally `http://127.0.0.1:4173`. Offline support is e
 ## Inhalte bearbeiten / Edit content
 
 - `src/content/scenarios.ts`: all German/English scenario names, descriptions, warnings, prerequisites, actions and explanations. Step counts come from each scenario array.
+- `src/content/studyMap.ts`: bilingual classroom-map labels and its screen-reader route description. Both scenarios use the confirmed right turn along the hallway, away from the stairs, which represent the hill.
 - `src/content/interface.ts`: all German/English interface text and accessibility labels.
 - `src/components/Illustration.tsx`: local, code-native SVG illustrations. No external images/fonts/CDNs.
+- `src/components/StudyMap.tsx`: schematic room, exit, hallway, stairs and meeting-point map, shown at step four of both scenarios.
 - `src/styles.css`: responsive design, light/dark colors, reduced motion and focus indicators.
 - `src/state.ts`: deterministic state machine for selection, warning, step advancement, completion, last-step review and restart. Back from the warning returns to selection.
 
-**Read `docs/SCENARIO_REVIEW.md` before any participant study.** It documents the PDF's unsafe flood contradiction, all editorial changes, the missing physical route, and unresolved study prerequisites. The supplied PDF and screenshot are reference material and are not uploaded with this app.
+**Read `docs/SCENARIO_REVIEW.md` before any participant study.** Both scenarios now use the author's five-action scripts supplied on 30.11.2026. The flood street is about to flood; the basement is already flooded. Step four shows the confirmed classroom route to the right along the hallway, away from the stairs. The review records remaining tensions between the sample alert recommendations and the fixed study scripts. The facilitator must physically mark the schematic meeting point before the exercise. The supplied PDF and reference screenshot are not uploaded with this app.
 
 ## Studienablauf / Study use
 

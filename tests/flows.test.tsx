@@ -5,6 +5,7 @@ import { act, create } from 'react-test-renderer';
 import type { ReactTestRenderer } from 'react-test-renderer';
 import { App } from '../src/App';
 import { scenarios } from '../src/content/scenarios';
+import { studyMap } from '../src/content/studyMap';
 import { interfaceText } from '../src/content/interface';
 import { flowReducer } from '../src/state';
 
@@ -61,6 +62,14 @@ for (const scenario of scenarios) for (const language of ['de', 'en'] as const) 
       assert.ok(!textOf(view.root).includes(t.pace));
       assert.equal(document.documentElement.dataset.flow, 'steps');
       assert.equal(document.documentElement.dataset.theme, 'dark');
+      if (scenario.steps[i].map) {
+        const map = view.root.findByProps({ role: 'img' });
+        assert.equal(map.props['aria-label'], studyMap.description[language]);
+        assert.ok(textOf(map).includes(studyMap.meeting[language]));
+        assert.ok(textOf(map).includes(studyMap.stairs[language]));
+      } else {
+        assert.equal(view.root.findAllByProps({ role: 'img' }).length, 0);
+      }
       if (i > 0) {
         await click(view, t.back);
         assert.equal(textOf(view.root.findByType('h1')), scenario.steps[i - 1].title[language]);
@@ -95,14 +104,29 @@ test('content is bilingual, has unique IDs and no actionable call links', () => 
   assert.deepEqual(Object.keys(interfaceText.de).sort(), Object.keys(interfaceText.en).sort());
   for (const scenario of scenarios) {
     assert.equal(new Set(scenario.steps.map(s => s.id)).size, scenario.steps.length);
-    for (const field of [scenario.name, scenario.summary, scenario.situation, scenario.warning, scenario.setup, ...scenario.steps.flatMap(s => [s.title, s.explanation])]) {
+    for (const field of [scenario.name, scenario.summary, scenario.info, ...scenario.context, scenario.warning, scenario.setup, scenario.alert.title, scenario.alert.event, ...scenario.alert.recommendations, ...scenario.steps.map(s => s.title), ...Object.values(studyMap)]) {
       for (const lang of ['de', 'en'] as const) {
         assert.ok(field[lang].length > 0);
         assert.doesNotMatch(field[lang], /\[\]|\bTODO\b|tel:|https?:\/\//);
       }
     }
+    for (const step of scenario.steps) assert.equal(Boolean(step.explanation.de), Boolean(step.explanation.en));
   }
-  assert.notEqual(scenarios[0].steps.length, scenarios[1].steps.length);
+  assert.deepEqual(scenarios.map(s => s.steps.length), [5, 5]);
+});
+
+test('the five German actions match the supplied classroom scripts exactly', () => {
+  const shared = ['Nimm dein Handy, deinen Ausweis und deine Medikamente', 'Verlasse das Haus', 'Gehe zu diesem Ort', 'Bleibe am Treffpunkt.'];
+  assert.deepEqual(scenarios[0].steps.map(s => s.title.de), [shared[0], 'Zieh deine Schuhe und Jacke an', ...shared.slice(1)]);
+  assert.deepEqual(scenarios[1].steps.map(s => s.title.de), [shared[0], 'Vermeide den Keller.', ...shared.slice(1)]);
+  for (const scenario of scenarios) {
+    assert.equal(scenario.steps[3].map, true);
+    assert.equal(scenario.steps[4].explanation.de, 'Gehe nicht ins Haus zurück bis alles sicher ist.');
+    assert.equal(scenario.steps.filter(s => s.map).length, 1);
+  }
+  assert.equal(scenarios[1].steps[1].explanation.de, '(Wasser und Strom sind gefährlich.)');
+  assert.ok(scenarios[1].context.some(line => line.de.includes('kurz davor die Strasse zu überfluten')));
+  assert.ok(!scenarios[1].steps.some(s => s.illustration === 'stairs'));
 });
 
 test('navigation ignores impossible actions and never advances beyond completion', () => {

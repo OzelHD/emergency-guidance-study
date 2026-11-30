@@ -1,36 +1,72 @@
 export type Language = 'de' | 'en';
 export type Localized = Record<Language, string>;
-export type IllustrationName = 'landslide' | 'flood' | 'exit' | 'sideways' | 'meeting' | 'wait' | 'stairs' | 'basement' | 'complete';
-export type Step = { id: string; title: Localized; explanation: Localized; illustration: IllustrationName };
-export type Scenario = { id: 'landslide' | 'flood'; number: string; name: Localized; summary: Localized; warning: Localized; situation: Localized; setup: Localized; illustration: IllustrationName; steps: Step[] };
+export type IllustrationName = 'landslide' | 'flood' | 'exit' | 'sideways' | 'meeting' | 'wait' | 'stairs' | 'basement' | 'complete' | 'belongings' | 'clothing';
+export type Step = { id: string; title: Localized; explanation: Localized; illustration: IllustrationName; map?: boolean };
+export type Scenario = {
+  id: 'landslide' | 'flood'; number: string; name: Localized; summary: Localized;
+  warning: Localized; info: Localized; context: Localized[]; setup: Localized;
+  alert: { title: Localized; event: Localized; recommendations: Localized[] };
+  illustration: IllustrationName; steps: Step[];
+};
 const t = (de: string, en: string): Localized => ({ de, en });
+const noExplanation = t('', '');
+const belongings: Step = { id: 'belongings', illustration: 'belongings', title: t('Nimm dein Handy, deinen Ausweis und deine Medikamente', 'Take your phone, your ID and your medication'), explanation: noExplanation };
+const leave: Step = { id: 'leave', illustration: 'exit', title: t('Verlasse das Haus', 'Leave the house'), explanation: noExplanation };
+const route: Step = { id: 'route', illustration: 'meeting', map: true, title: t('Gehe zu diesem Ort', 'Go to this place'), explanation: noExplanation };
+const wait: Step = { id: 'wait', illustration: 'wait', title: t('Bleibe am Treffpunkt.', 'Stay at the meeting point.'), explanation: t('Gehe nicht ins Haus zurück bis alles sicher ist.', 'Do not go back into the house until it is safe.') };
+const setup = t('Im Versuchsaufbau ist der Raum das Haus. Die Treppe stellt den Hang dar. Der Treffpunkt liegt rechts im Gang, von der Treppe weg.', 'In the study setting, the room represents the house. The stairs represent the hill. The meeting point is to the right along the hallway, away from the stairs.');
 
-// Source: project PDF, pp. 6–7. Safety decisions and study prerequisites:
-// docs/SCENARIO_REVIEW.md. These are controlled study scripts, not live alerts.
+// Author-supplied simulation script, revised 30.11.2026. The five German
+// actions retain the supplied wording and order. See docs/SCENARIO_REVIEW.md.
 export const scenarios: Scenario[] = [
   {
     id: 'landslide', number: '01', name: t('Erdrutsch', 'Landslide'), illustration: 'landslide',
-    summary: t('Ein Hang gerät in Bewegung. Verlasse den gefährdeten Bereich.', 'A slope starts to move. Leave the area at risk.'),
-    warning: t('Gefahr durch einen Erdrutsch', 'Landslide danger'),
-    situation: t('Du bist zu Hause. Am nahen Hang sind Knacken und Rumpeln zu hören. Erde und Steine können abrutschen.', 'You are at home. You hear cracking and rumbling from a nearby slope. Earth and rocks may slide down.'),
-    setup: t('Die Studienleitung zeigt dir vor dem Start den markierten Weg und den Treffpunkt.', 'Before you start, the study facilitator shows you the marked route and meeting point.'),
-    steps: [
-      { id: 'leave', illustration: 'exit', title: t('Verlasse das Haus.', 'Leave the house.'), explanation: t('Nutze den Ausgang, den dir die Studienleitung gezeigt hat. Halte dich nicht auf, um Dinge zu holen.', 'Use the exit the study facilitator showed you. Do not delay to collect belongings.') },
-      { id: 'sideways', illustration: 'sideways', title: t('Gehe seitlich vom Hang weg.', 'Move sideways away from the slope.'), explanation: t('Folge dem markierten Weg quer zur Rutschrichtung. Der Weg führt aus dem gefährdeten Bereich.', 'Follow the marked route across the direction of the slide. It leads out of the area at risk.') },
-      { id: 'meeting', illustration: 'meeting', title: t('Gehe zum markierten Treffpunkt.', 'Go to the marked meeting point.'), explanation: t('Der Treffpunkt liegt im Versuchsaufbau auf erhöhtem, stabilem Gelände abseits des Hangs.', 'In the study setup, the meeting point represents higher, stable ground away from the slope.') },
-      { id: 'wait', illustration: 'wait', title: t('Bleibe am Treffpunkt.', 'Stay at the meeting point.'), explanation: t('Gehe nicht zum Haus zurück. Warte auf die weiteren Anweisungen der Einsatzkräfte, dargestellt durch die Studienleitung.', 'Do not return to the house. Wait for further instructions from emergency responders, represented by the study facilitator.') }
-    ]
+    summary: t('Der Hang kann rutschen/rutscht. Das ist gefährlich.', 'The slope may slide or is sliding. This is dangerous.'),
+    warning: t('Gefahr durch Hangrutschungen in Ihrem Ort', 'Danger of landslides in your area'),
+    info: t('Der Hang kann rutschen/rutscht. Das ist gefährlich.', 'The slope may slide or is sliding. This is dangerous.'),
+    context: [
+      t('Handy zeigt eine Warnung: Gefahr durch Hangrutschungen in Ihrem Ort', 'Your phone shows a warning: Danger of landslides in your area'),
+      t('Sirene geht an', 'A siren sounds'),
+      t('Vom Hang kommt ein leises Knacken und Rumpeln', 'Quiet cracking and rumbling can be heard from the slope')
+    ],
+    setup,
+    alert: {
+      title: t('ALARM: Hangrutschung / Murgang', 'ALERT: Landslide / debris flow'),
+      event: t('In Ihrer Region besteht akute Gefahr von Hangrutschungen und Murgängen. Es drohen Erdbewegungen.', 'There is an immediate danger of landslides and debris flows in your region. Ground movement is possible.'),
+      recommendations: [
+        t('Verlassen Sie den gefährdeten Hangbereich sofort seitlich zur Fließrichtung.', 'Leave the slope area at risk immediately, moving sideways to the direction of flow.'),
+        t('Suchen Sie auf erhöhtem, stabilem Terrain Schutz.', 'Seek shelter on higher, stable ground.'),
+        t('Begeben Sie sich in Gebäuden in die oberen Stockwerke auf der hangabgewandten Seite (Keller meiden).', 'Inside buildings, go to upper floors on the side facing away from the slope (avoid basements).'),
+        t('Meiden Sie Gewässer und die Umgebung von Hängen.', 'Avoid waterways and areas near slopes.'),
+        t('Befolgen Sie unbedingt die Anweisungen der Einsatzkräfte.', 'Follow the instructions of emergency responders.')
+      ]
+    },
+    steps: [belongings, { id: 'clothing', illustration: 'clothing', title: t('Zieh deine Schuhe und Jacke an', 'Put on your shoes and jacket'), explanation: noExplanation }, leave, route, wait]
   },
   {
     id: 'flood', number: '02', name: t('Hochwasser', 'Flood'), illustration: 'flood',
-    summary: t('Das Wasser steigt. Suche Schutz im oberen Stockwerk.', 'Water levels are rising. Take shelter on an upper floor.'),
-    warning: t('Gefahr durch Hochwasser', 'Flood danger'),
-    situation: t('Du bist im Erdgeschoss. Nach starkem Regen steigt der nahe Fluss. Die Strasse und der Keller sind bereits überflutet.', 'You are on the ground floor. After heavy rain, the nearby river is rising. The street and basement are already flooded.'),
-    setup: t('Die Studienleitung zeigt dir vor dem Start den trockenen Weg ins obere Stockwerk.', 'Before you start, the study facilitator shows you the dry route to the upper floor.'),
-    steps: [
-      { id: 'basement', illustration: 'basement', title: t('Halte dich vom Keller fern.', 'Stay away from the basement.'), explanation: t('Der Keller steht unter Wasser. Dort besteht Lebensgefahr durch Wasser und Strom.', 'The basement is flooded. Water and electricity there can be life-threatening.') },
-      { id: 'upstairs', illustration: 'stairs', title: t('Gehe in ein oberes Stockwerk.', 'Go to an upper floor.'), explanation: t('Nutze die trockene Treppe, die dir die Studienleitung gezeigt hat. Gehe nicht auf die überflutete Strasse.', 'Use the dry stairs the study facilitator showed you. Do not go onto the flooded street.') },
-      { id: 'wait', illustration: 'wait', title: t('Bleibe im oberen Stockwerk.', 'Stay on the upper floor.'), explanation: t('Warte auf die weiteren Anweisungen der Einsatzkräfte, dargestellt durch die Studienleitung. Gehe nicht ins Wasser.', 'Wait for further instructions from emergency responders, represented by the study facilitator. Do not enter the water.') }
-    ]
+    summary: t('Das Wasser steigt. Es kann ins Haus kommen. Das ist gefährlich.', 'The water is rising. It may enter the house. This is dangerous.'),
+    warning: t('Hochwasser: Überflutung möglich', 'Flood: flooding possible'),
+    info: t('Das Wasser steigt. Es kann ins Haus kommen. Das ist gefährlich.', 'The water is rising. It may enter the house. This is dangerous.'),
+    context: [
+      t('Starkregen beginnt', 'Heavy rain begins'),
+      t('Fluss in der nähe des Hauses steigt schnell und ist kurz davor die Strasse zu überfluten', 'The river near the house is rising quickly and is about to flood the street'),
+      t('Handy zeigt eine Warnung: Hochwasser: Überflutung möglich', 'Your phone shows a warning: Flood: flooding possible'),
+      t('Sirene geht an', 'A siren sounds'),
+      t('Keller steht unter Wasser.', 'The basement is flooded.')
+    ],
+    setup,
+    alert: {
+      title: t('ALARM: Hochwasser', 'ALERT: Flood'),
+      event: t('Aufgrund von anhaltendem Starkregen führen Flüsse und Bäche Hochwasser. Es besteht akute Gefahr von Überflutungen. Wasser dringt bereits in Gebäude ein.', 'Continuous heavy rain has caused rivers and streams to rise. There is an immediate danger of flooding. Water is already entering buildings.'),
+      recommendations: [
+        t('Verlassen Sie sofort den Keller und überflutete Räume (Lebensgefahr durch Stromschlag).', 'Leave the basement and flooded rooms immediately (risk of fatal electric shock).'),
+        t('Begeben Sie sich in die oberen Stockwerke des Gebäudes.', 'Go to the upper floors of the building.'),
+        t('Schalten Sie im betroffenen Bereich die Sicherungen aus, sofern dies gefahrlos möglich ist.', 'Switch off the circuit breakers in the affected area if this can be done safely.'),
+        t('Meiden Sie Gewässer und überschwemmte Strassen.', 'Avoid waterways and flooded streets.'),
+        t('Befolgen Sie unbedingt die Anweisungen der Rettungskräfte.', 'Follow the instructions of rescue teams.')
+      ]
+    },
+    steps: [belongings, { id: 'basement', illustration: 'basement', title: t('Vermeide den Keller.', 'Avoid the basement.'), explanation: t('(Wasser und Strom sind gefährlich.)', '(Water and electricity are dangerous.)') }, leave, route, wait]
   }
 ];

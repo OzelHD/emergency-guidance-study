@@ -3,6 +3,7 @@ import { scenarios } from './content/scenarios';
 import type { Language } from './content/scenarios';
 import { interfaceText } from './content/interface';
 import { Illustration } from './components/Illustration';
+import { StudyMap } from './components/StudyMap';
 import { Icon } from './components/Icon';
 import { flowReducer } from './state';
 
@@ -42,8 +43,8 @@ export function App({ offlineStatus = 'loading' }: { offlineStatus?: 'loading' |
           <div className="focused-step-bar" aria-hidden="true">{scenario.steps.map((item, index) => <span key={item.id} className={index <= flow.index ? 'filled' : undefined}/>)}</div>
         </div>
         <article className="guidance-card focused-card">
-          <div className="focused-visual"><Illustration name={step.illustration}/></div>
-          <div className="focused-copy"><h1>{step.title[lang]}</h1><p>{step.explanation[lang]}</p></div>
+          <div className={`focused-visual${step.map ? ' focused-map-visual' : ''}`}>{step.map ? <StudyMap language={lang}/> : <Illustration name={step.illustration}/>}</div>
+          <div className="focused-copy"><h1>{step.title[lang]}</h1>{step.explanation[lang] && <p>{step.explanation[lang]}</p>}</div>
         </article>
         <nav className="focused-navigation" aria-label={t.navigation}>
           <button className="button secondary" onClick={() => dispatch({ type: 'back' })}><Icon name="back" size={18}/>{t.back}</button>
@@ -76,7 +77,7 @@ export function App({ offlineStatus = 'loading' }: { offlineStatus?: 'loading' |
         <aside className="study-note"><Icon name="shield" size={24}/><div><p>{t.studyNote}</p><p className="secondary-text">{t.privacy}</p></div></aside>
       </> : scenario && <>
         <div className="guidance-topline"><span className="scenario-tag">{scenario.name[lang]}</span><span>{flow.screen === 'warning' ? t.situation : t.finishedEyebrow}</span></div>
-        {flow.screen === 'warning' && <article className="guidance-card warning-card"><div className="warning-label"><Icon name="warning" size={19}/>{t.warning}</div><div className="warning-visual"><Illustration name={scenario.illustration}/></div><h1>{scenario.warning[lang]}</h1><p className="warning-description">{scenario.situation[lang]}</p><div className="setup-note"><strong>{t.before}</strong><p>{scenario.setup[lang]}</p></div><p className="simulation-explanation">{t.studyContext}</p></article>}
+        {flow.screen === 'warning' && <article className="guidance-card warning-card"><div className="warning-label"><Icon name="warning" size={19}/>{t.warning}</div><div className="warning-visual"><Illustration name={scenario.illustration}/></div><h1>{scenario.warning[lang]}</h1><p className="warning-description">{scenario.info[lang]}</p><details className="scenario-details"><summary>{t.scenarioDetails}</summary><h2>{t.situation}</h2><ul>{scenario.context.map((line, index) => <li key={index}>{line[lang]}</li>)}</ul><h2>{t.alertExample}</h2><h3>{scenario.alert.title[lang]}</h3><p>{scenario.alert.event[lang]}</p><h3>{t.recommendations}</h3><ul>{scenario.alert.recommendations.map((line, index) => <li key={index}>{line[lang]}</li>)}</ul></details><div className="setup-note"><strong>{t.before}</strong><p>{scenario.setup[lang]}</p></div><p className="simulation-explanation">{t.studyContext}</p></article>}
         {flow.screen === 'complete' && <article className="guidance-card complete-card"><Illustration name="complete"/><p className="eyebrow">{t.finishedEyebrow}</p><h1>{t.finished}</h1><p>{t.finishedText}</p><p className="completion-note"><Icon name="info" size={18}/>{t.notAllClear}</p></article>}
         <nav className="flow-navigation" aria-label={t.navigation}>
           {flow.screen === 'complete' ? <><button className="button secondary" onClick={() => dispatch({ type: 'review', count: scenario.steps.length })}><Icon name="back"/>{t.review}</button><button className="button primary" onClick={restart}>{t.restart}<Icon name="restart"/></button></> : <><button className="button secondary" onClick={() => dispatch({ type: 'back' })}><Icon name="back"/>{t.back}</button><button className="button primary" onClick={() => dispatch({ type: 'start' })}>{t.start}<Icon name="arrow"/></button></>}
