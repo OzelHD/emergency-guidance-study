@@ -12,9 +12,9 @@ const t = (de: string, en: string): Localized => ({ de, en });
 const noExplanation = t('', '');
 const belongings: Step = { id: 'belongings', illustration: 'belongings', title: t('Nimm dein Handy, deinen Ausweis und deine Medikamente', 'Take your phone, your ID and your medication'), explanation: noExplanation };
 const leave: Step = { id: 'leave', illustration: 'exit', title: t('Verlasse das Haus', 'Leave the house'), explanation: noExplanation };
-const route: Step = { id: 'route', illustration: 'meeting', map: true, title: t('Gehe zu diesem Ort', 'Go to this place'), explanation: noExplanation };
+const route: Step = { id: 'route', illustration: 'meeting', map: true, title: t('Gehe zu diesem Ort', 'Go to this place'), explanation: t('Gehe die Treppe hoch zum Treffpunkt.', 'Go upstairs to the meeting point.') };
 const wait: Step = { id: 'wait', illustration: 'wait', title: t('Bleibe am Treffpunkt.', 'Stay at the meeting point.'), explanation: t('Gehe nicht ins Haus zurück bis alles sicher ist.', 'Do not go back into the house until it is safe.') };
-const setup = t('Im Versuchsaufbau ist der Raum das Haus. Die Treppe stellt den Hang dar. Der Treffpunkt liegt rechts im Gang, von der Treppe weg.', 'In the study setting, the room represents the house. The stairs represent the hill. The meeting point is to the right along the hallway, away from the stairs.');
+const setup = t('Im Versuchsaufbau ist der markierte Bereich im Raum das Haus. Der sichere Treffpunkt liegt oben und ist über die Treppe erreichbar.', 'In the study setting, the marked area in the room represents the house. The safe meeting point is upstairs, reached via the stairs.');
 
 // Author-supplied simulation script, revised 30.11.2026. The five German
 // actions retain the supplied wording and order. See docs/SCENARIO_REVIEW.md.
@@ -29,7 +29,7 @@ export const scenarios: Scenario[] = [
       t('Sirene geht an', 'A siren sounds'),
       t('Vom Hang kommt ein leises Knacken und Rumpeln', 'Quiet cracking and rumbling can be heard from the slope')
     ],
-    setup,
+    setup: t('Im Versuchsaufbau ist der markierte Bereich im Raum das Haus. Der Erdrutsch kommt vom Lift. Der sichere Treffpunkt liegt oben und ist über die Treppe erreichbar.', 'In the study setting, the marked area in the room represents the house. The landslide comes from the lift. The safe meeting point is upstairs, reached via the stairs.'),
     alert: {
       title: t('ALARM: Hangrutschung / Murgang', 'ALERT: Landslide / debris flow'),
       event: t('In Ihrer Region besteht akute Gefahr von Hangrutschungen und Murgängen. Es drohen Erdbewegungen.', 'There is an immediate danger of landslides and debris flows in your region. Ground movement is possible.'),

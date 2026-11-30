@@ -5,7 +5,7 @@ import { act, create } from 'react-test-renderer';
 import type { ReactTestRenderer } from 'react-test-renderer';
 import { App } from '../src/App';
 import { scenarios } from '../src/content/scenarios';
-import { studyMap } from '../src/content/studyMap';
+import { studyMap, studyMaps } from '../src/content/studyMap';
 import { interfaceText } from '../src/content/interface';
 import { flowReducer } from '../src/state';
 
@@ -33,6 +33,7 @@ for (const scenario of scenarios) for (const language of ['de', 'en'] as const) 
     assert.ok(card);
     await act(async () => { card.props.onClick(); });
     assert.equal(textOf(view.root.findByType('h1')), scenario.warning[language]);
+    assert.equal(view.root.findAllByProps({ className: 'setup-note' }).length, 0);
     await click(view, t.back);
     assert.equal(view.root.findAllByType('h3').length, 2);
     await act(async () => { view.root.findAllByType('button').find(b => textOf(b) === scenario.name[language])!.props.onClick(); });
@@ -64,9 +65,12 @@ for (const scenario of scenarios) for (const language of ['de', 'en'] as const) 
       assert.equal(document.documentElement.dataset.theme, 'dark');
       if (scenario.steps[i].map) {
         const map = view.root.findByProps({ role: 'img' });
-        assert.equal(map.props['aria-label'], studyMap.description[language]);
-        assert.ok(textOf(map).includes(studyMap.meeting[language]));
+        const route = studyMaps[scenario.id];
+        assert.equal(map.props['aria-label'], route.description[language]);
+        assert.ok(textOf(map).includes(studyMap.upstairs[language]));
         assert.ok(textOf(map).includes(studyMap.stairs[language]));
+        if (route.liftHazard) assert.ok(textOf(map).includes(studyMap.lift[language]));
+        assert.equal(textOf(map).includes(studyMap.landslide[language]), route.liftHazard);
       } else {
         assert.equal(view.root.findAllByProps({ role: 'img' }).length, 0);
       }
@@ -104,7 +108,7 @@ test('content is bilingual, has unique IDs and no actionable call links', () => 
   assert.deepEqual(Object.keys(interfaceText.de).sort(), Object.keys(interfaceText.en).sort());
   for (const scenario of scenarios) {
     assert.equal(new Set(scenario.steps.map(s => s.id)).size, scenario.steps.length);
-    for (const field of [scenario.name, scenario.summary, scenario.info, ...scenario.context, scenario.warning, scenario.setup, scenario.alert.title, scenario.alert.event, ...scenario.alert.recommendations, ...scenario.steps.map(s => s.title), ...Object.values(studyMap)]) {
+    for (const field of [scenario.name, scenario.summary, scenario.info, ...scenario.context, scenario.warning, scenario.setup, scenario.alert.title, scenario.alert.event, ...scenario.alert.recommendations, ...scenario.steps.map(s => s.title), ...Object.values(studyMap), ...Object.values(studyMaps).map(route => route.description)]) {
       for (const lang of ['de', 'en'] as const) {
         assert.ok(field[lang].length > 0);
         assert.doesNotMatch(field[lang], /\[\]|\bTODO\b|tel:|https?:\/\//);
@@ -123,10 +127,15 @@ test('the five German actions match the supplied classroom scripts exactly', () 
     assert.equal(scenario.steps[3].map, true);
     assert.equal(scenario.steps[4].explanation.de, 'Gehe nicht ins Haus zurück bis alles sicher ist.');
     assert.equal(scenario.steps.filter(s => s.map).length, 1);
+    assert.equal(scenario.steps[3].explanation.de, 'Gehe die Treppe hoch zum Treffpunkt.');
+    assert.ok(studyMaps[scenario.id].description.de.includes('Treppe hoch'));
   }
   assert.equal(scenarios[1].steps[1].explanation.de, '(Wasser und Strom sind gefährlich.)');
   assert.ok(scenarios[1].context.some(line => line.de.includes('kurz davor die Strasse zu überfluten')));
   assert.ok(!scenarios[1].steps.some(s => s.illustration === 'stairs'));
+  assert.equal(studyMaps.landslide.liftHazard, true);
+  assert.equal(studyMaps.flood.liftHazard, false);
+  assert.ok(scenarios[0].setup.de.includes('Lift'));
 });
 
 test('navigation ignores impossible actions and never advances beyond completion', () => {

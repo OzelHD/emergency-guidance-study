@@ -1,6 +1,6 @@
 # Validation / Prüfung
 
-Checked 30.11.2026 on Windows with Node.js 22.17.0. Earlier dated sections below describe prior revisions; the current scenarios both have five steps.
+Checked 01.12.2026 on Windows with Node.js 22.17.0. Earlier dated sections below describe prior revisions; the current scenarios both have five steps.
 
 ## Automated
 
@@ -9,6 +9,10 @@ Checked 30.11.2026 on Windows with Node.js 22.17.0. Earlier dated sections below
 - The test renderer emits its upstream deprecation notice; tests pass. These component tests do not replace browser, assistive-technology or participant evaluation.
 
 ## Browser checks
+
+### Upstairs destination and lift source, 01.12.2026
+
+Both five-step scenarios were checked in German and English at 320 × 568, 390 × 844 and 568 × 320: **60 layout checks passed**. There was no document overflow or clipped instruction copy; both navigation buttons stayed visible, Next stayed at least 1.8 times as wide as Back, and the five progress segments filled correctly. Both warning screens were checked for removal of the entire “Vor dem Start / Before you start” box. Portrait and landscape map screenshots were reviewed in light and dark themes. Small house and hazard labels were refined and visually rechecked. Both routes now follow the annotated room plan to the stairs with an explicit upstairs instruction; only Erdrutsch highlights the lift as the simulated landslide source. Accessible route descriptions were checked in both languages. The mobile preview image shows the revised Erdrutsch map. The production build and all 8 automated tests passed again for this revision.
 
 ### Five-step scripts and classroom map, 30.11.2026
 

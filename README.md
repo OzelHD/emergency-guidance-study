@@ -28,20 +28,22 @@ The production preview is normally `http://127.0.0.1:4173`. Offline support is e
 ## Inhalte bearbeiten / Edit content
 
 - `src/content/scenarios.ts`: all German/English scenario names, descriptions, warnings, prerequisites, actions and explanations. Step counts come from each scenario array.
-- `src/content/studyMap.ts`: bilingual classroom-map labels and its screen-reader route description. Both scenarios use the confirmed right turn along the hallway, away from the stairs, which represent the hill.
+- `src/content/studyMap.ts`: bilingual classroom-map labels and scenario-specific screen-reader route descriptions. Both scenarios lead upstairs; the landslide map marks the lift as the simulated hazard source.
 - `src/content/interface.ts`: all German/English interface text and accessibility labels.
 - `src/components/Illustration.tsx`: local, code-native SVG illustrations. No external images/fonts/CDNs.
 - `src/components/StudyMap.tsx`: schematic room, exit, hallway, stairs and meeting-point map, shown at step four of both scenarios.
 - `src/styles.css`: responsive design, light/dark colors, reduced motion and focus indicators.
 - `src/state.ts`: deterministic state machine for selection, warning, step advancement, completion, last-step review and restart. Back from the warning returns to selection.
 
-**Read `docs/SCENARIO_REVIEW.md` before any participant study.** Both scenarios now use the author's five-action scripts supplied on 30.11.2026. The flood street is about to flood; the basement is already flooded. Step four shows the confirmed classroom route to the right along the hallway, away from the stairs. The review records remaining tensions between the sample alert recommendations and the fixed study scripts. The facilitator must physically mark the schematic meeting point before the exercise. The supplied PDF and reference screenshot are not uploaded with this app.
+**Read `docs/SCENARIO_REVIEW.md` before any participant study.** Both scenarios use the author's five-action scripts supplied on 30.11.2026 with the subsequently confirmed upstairs destination for both scenarios. The flood street is about to flood; the basement is already flooded. Step four follows the annotated room plan out of the marked house, along the hallway and onto the stairs to the upstairs meeting point. In the landslide scenario the simulated slide comes from the lift. The review records remaining tensions between the sample alert recommendations and the fixed study scripts. The facilitator must physically mark the schematic meeting point before the exercise. The supplied PDF and reference screenshots are not uploaded with this app.
 
 ## Studienablauf / Study use
 
 Prepare the physical route and destination and explain them before opening the warning. Choose language and theme before starting the guide. During the guide, the step count and a segmented step bar sit above the instruction card. The bar has one segment per step and fills up through the current step. Below the card, **Zurück / Back** takes approximately one third of the navigation width and **Weiter / Next** takes approximately two thirds. Back from the first step returns to the warning. The card contains an illustration, the primary action and its relevant explanation. The guide fills the viewport without scrolling, with both buttons always at the bottom. There is no header, footer, repeated step number or study information during a step. On short landscape screens the illustration and text sit side by side. Participants move forward explicitly; the last **Weiter / Next** opens the completion screen. No timers, automatic advances or tracking are implemented. Outside the active guide, the information dialog explains data behavior and can be closed with Escape. Semantic controls, visible focus and focus movement to the main content support keyboard/screen-reader use.
 
 The first-page scenario cards show only their titles, without scenario descriptions, illustrations, step counts or extra link text. Scenario context first appears after a participant selects a title.
+
+The warning screens have no “Vor dem Start / Before you start” box. The route setup remains recorded in the scenario configuration and this documentation for the facilitator.
 
 After completion, **Neuen Durchgang starten / Start a new session** returns to selection and resets language to German and theme to light for a consistent initial state. A page reload also resets flow and preferences. Language and theme controls are available on selection, warning and completion screens. The completion screen allows reviewing the last step. Native browser Back is not used as step navigation.
 
