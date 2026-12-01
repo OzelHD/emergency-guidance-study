@@ -19,7 +19,7 @@ export const interfaceText = {
     infoSafety: 'Der Versuchsaufbau muss vor Beginn geprüft und erklärt werden. Die Szenarien sind keine allgemeingültige Anleitung für echte Notfälle.',
     close: 'Schliessen', offlineReady: 'Offline verfügbar', offlineLoading: 'Offline-Version wird vorbereitet', offlineFailed: 'Offline-Version nicht verfügbar',
     stop: 'Du kannst die Übung jederzeit mit der Studienleitung beenden.', footer: 'Human-Centered Security & Privacy · Forschungsprototyp',
-    version: 'PROTOTYP 01'
+    version: 'PROTOTYP 02'
   },
   en: {
     brand: 'Step by step', descriptor: 'Emergency guidance', simulation: 'This prototype was created entirely with AI.',
@@ -40,6 +40,6 @@ export const interfaceText = {
     infoSafety: 'The study setting must be checked and explained before starting. These scenarios are not universal guidance for real emergencies.',
     close: 'Close', offlineReady: 'Available offline', offlineLoading: 'Preparing offline version', offlineFailed: 'Offline version unavailable',
     stop: 'You can stop the simulation with the study facilitator at any time.', footer: 'Human-Centered Security & Privacy · Research prototype',
-    version: 'PROTOTYPE 01'
+    version: 'PROTOTYPE 02'
   }
 } satisfies Record<Language, Record<string, string>>;

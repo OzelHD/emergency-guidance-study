@@ -4,23 +4,26 @@ Current revision: **01.12.2026**. This document describes a controlled classroom
 
 ## Source and scope
 
-The current authority is the user's revised scenario text supplied on 30.11.2026, the subsequent annotated room drawing with the lift, and the explicit clarification that **both scenarios lead upstairs**. The simulated landslide comes from the lift. This supersedes the earlier right-turn route away from the stairs while preserving the five-action scripts.
+The current authority is the user's revised scenario text supplied on 30.11.2026, the subsequent annotated room drawing with the lift, and the explicit clarification that **both scenarios lead upstairs**. The simulated landslide comes from the lift. This supersedes the earlier right-turn route away from the stairs with later action revisions recorded below.
 
 The original `human_centered_security_thingie.pdf` remains background research. Its draft alert messages are not certified Alertswiss messages. The supplied scenario context, sample alert event and five general recommendations remain in the source configuration for the study team. At the author's request, they are no longer displayed: the warning card contains only its illustration and title, with Back and Start controls below. Empty municipality and time placeholders are omitted rather than populated with invented values.
 
-## Five-action participant scripts
+## Participant scripts
 
 The German action wording and order follow the user's supplied text. English translations are provided for every action, explanation, alert and map label.
 
 | Step | Erdrutsch | Hochwasser |
 | --- | --- | --- |
 | 1 | Nimm dein Handy, deinen Ausweis und deine Medikamente | Nimm dein Handy, deinen Ausweis und deine Medikamente |
-| 2 | Zieh deine Schuhe und Jacke an | Vermeide den Keller. (Wasser und Strom sind gefährlich.) |
-| 3 | Verlasse das Haus | Verlasse das Haus |
-| 4 | Gehe die Treppe hoch zum Treffpunkt, with the classroom map | Gehe zu diesem Ort, with the classroom map |
-| 5 | Bleibe am Treffpunkt. Gehe nicht ins Haus zurück bis alles sicher ist. | Bleibe am Treffpunkt. Gehe nicht ins Haus zurück bis alles sicher ist. |
+| 2 | Zieh deine Schuhe und Jacke an | Zieh deine Schuhe und Jacke an |
+| 3 | Verlasse das Haus | Vermeide den Keller. (Wasser und Strom sind gefährlich.) |
+| 4 | Gehe die Treppe hoch zum Treffpunkt, with the classroom map | Verlasse das Haus |
+| 5 | Bleibe am Treffpunkt. Gehe nicht ins Haus zurück bis alles sicher ist. | Gehe zu diesem Ort, with the classroom map |
+| 6 | | Bleibe am Treffpunkt. Gehe nicht ins Haus zurück bis alles sicher ist. |
 
-There are no extra lateral-movement, upstairs-refuge, circuit-breaker or emergency-call screens. Step 5's second sentence and flood step 2's parenthetical explanation appear beneath the primary instruction. At the author's request, Erdrutsch step 4 now uses “Gehe die Treppe hoch zum Treffpunkt” / “Go upstairs to the meeting point” as its title, with no explanation beneath it. Hochwasser retains “Gehe zu diesem Ort” and its upstairs explanation. The warning screens no longer display the “Vor dem Start / Before you start” box.
+The author requested shoes and jacket as step two in both scenarios on 01.12.2026. Erdrutsch already included this action and remains at five steps. Hochwasser now has six steps, retaining the basement action after clothing.
+
+There are no extra lateral-movement, upstairs-refuge, circuit-breaker or emergency-call screens. The final step's second sentence and flood step 3's parenthetical explanation appear beneath the primary instruction. At the author's request, Erdrutsch step 4 now uses “Gehe die Treppe hoch zum Treffpunkt” / “Go upstairs to the meeting point” as its title, with no explanation beneath it. Hochwasser retains “Gehe zu diesem Ort” and its upstairs explanation. The warning screens no longer display the “Vor dem Start / Before you start” box.
 
 ## Classroom map
 

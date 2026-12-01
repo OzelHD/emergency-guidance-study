@@ -31,11 +31,11 @@ The production preview is normally `http://127.0.0.1:4173`. Offline support is e
 - `src/content/studyMap.ts`: bilingual classroom-map labels and scenario-specific screen-reader route descriptions. Both scenarios lead upstairs; the landslide map marks the lift as the simulated hazard source.
 - `src/content/interface.ts`: all German/English interface text and accessibility labels.
 - `src/components/Illustration.tsx`: local, code-native SVG illustrations. No external images/fonts/CDNs.
-- `src/components/StudyMap.tsx`: schematic room, exit, hallway, stairs and meeting-point map, shown at step four of both scenarios.
+- `src/components/StudyMap.tsx`: schematic room, exit, hallway, stairs and meeting-point map, shown at Erdrutsch step four and Hochwasser step five.
 - `src/styles.css`: responsive design, light/dark colors, reduced motion and focus indicators.
 - `src/state.ts`: deterministic state machine for selection, warning, step advancement, completion, last-step review and restart. Back from the warning returns to selection.
 
-**Read `docs/SCENARIO_REVIEW.md` before any participant study.** Both scenarios use the author's five-action scripts supplied on 30.11.2026 with the subsequently confirmed upstairs destination for both scenarios. The flood street is about to flood; the basement is already flooded. Step four follows the annotated room plan out of the marked house, along the hallway and onto the stairs to the upstairs meeting point. In the landslide scenario the simulated slide comes from the lift. The review records remaining tensions between the sample alert recommendations and the fixed study scripts. The facilitator must physically mark the schematic meeting point before the exercise. The supplied PDF and reference screenshots are not uploaded with this app.
+**Read `docs/SCENARIO_REVIEW.md` before any participant study.** Both scenarios use the author's scripts supplied on 30.11.2026 with the subsequently confirmed upstairs destination and clothing as step two. Erdrutsch has five steps; Hochwasser has six. The flood street is about to flood; the basement is already flooded. The map step follows the annotated room plan out of the marked house, along the hallway and onto the stairs to the upstairs meeting point. In the landslide scenario the simulated slide comes from the lift. The review records remaining tensions between the sample alert recommendations and the fixed study scripts. The facilitator must physically mark the schematic meeting point before the exercise. The supplied PDF and reference screenshots are not uploaded with this app.
 
 ## Studienablauf / Study use
 

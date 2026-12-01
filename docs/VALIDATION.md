@@ -1,14 +1,18 @@
 # Validation / Prüfung
 
-Checked 01.12.2026 on Windows with Node.js 22.17.0. Earlier dated sections below describe prior revisions; the current scenarios both have five steps.
+Checked 01.12.2026 on Windows with Node.js 22.17.0. Earlier dated sections below describe prior revisions; Erdrutsch currently has five steps and Hochwasser has six, including clothing as step two in both.
 
 ## Automated
 
 - `npm run build`: passed strict TypeScript compilation and Vite production build. Approximately 79 kB gzipped application JavaScript and 4.3 kB gzipped CSS. No runtime dependencies besides React and React DOM.
-- `npm test`: all **10 tests passed**. Four rendered-component tests cover both five-step scenarios in DE and EN, setup navigation, theme persistence, dynamic progress, completion, final-step review, reset defaults and study information. Every active step is checked for Back/Next buttons, correct segment counts/fill, and absence of the header, footer, dialog and extra notices. Back is checked from each step. Step four is checked for the translated classroom map and accessible route description. Additional tests cover bilingual content invariants, exact German action wording/order from the supplied scripts, invalid navigation transitions, offline release updates, and refreshing new releases at selection without resetting an active session or first-time installation.
+- `npm test`: all **10 tests passed**. Four rendered-component tests cover both scenarios in DE and EN, setup navigation, theme persistence, dynamic progress, completion, final-step review, reset defaults and study information. Every active step is checked for Back/Next buttons, correct segment counts/fill, and absence of the header, footer, dialog and extra notices. Back is checked from each step. Each map step is checked for the translated classroom map and accessible route description. Additional tests cover bilingual content invariants, exact German action wording/order from the supplied scripts, invalid navigation transitions, offline release updates, and refreshing new releases at selection without resetting an active session or first-time installation.
 - The test renderer emits its upstream deprecation notice; tests pass. These component tests do not replace browser, assistive-technology or participant evaluation.
 
 ## Browser checks
+
+### Prototype 02 clothing revision, 01.12.2026
+
+Both scenarios now have shoes and jacket as step two. Erdrutsch retains five steps; Hochwasser adds clothing before the basement action and now has six. All 10 tests pass, including both complete flows in DE/EN with dynamic segment counts. The release label is PROTOTYP 02 / PROTOTYPE 02 and is visible on mobile as well as desktop outside the active guide.
 
 ### Upstairs destination and lift source, 01.12.2026
 

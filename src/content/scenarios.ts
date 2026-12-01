@@ -11,13 +11,14 @@ export type Scenario = {
 const t = (de: string, en: string): Localized => ({ de, en });
 const noExplanation = t('', '');
 const belongings: Step = { id: 'belongings', illustration: 'belongings', title: t('Nimm dein Handy, deinen Ausweis und deine Medikamente', 'Take your phone, your ID and your medication'), explanation: noExplanation };
+const clothing: Step = { id: 'clothing', illustration: 'clothing', title: t('Zieh deine Schuhe und Jacke an', 'Put on your shoes and jacket'), explanation: noExplanation };
 const leave: Step = { id: 'leave', illustration: 'exit', title: t('Verlasse das Haus', 'Leave the house'), explanation: noExplanation };
 const route: Step = { id: 'route', illustration: 'meeting', map: true, title: t('Gehe zu diesem Ort', 'Go to this place'), explanation: t('Gehe die Treppe hoch zum Treffpunkt.', 'Go upstairs to the meeting point.') };
 const wait: Step = { id: 'wait', illustration: 'wait', title: t('Bleibe am Treffpunkt.', 'Stay at the meeting point.'), explanation: t('Gehe nicht ins Haus zurück bis alles sicher ist.', 'Do not go back into the house until it is safe.') };
 const setup = t('Im Versuchsaufbau ist der markierte Bereich im Raum das Haus. Der sichere Treffpunkt liegt oben und ist über die Treppe erreichbar.', 'In the study setting, the marked area in the room represents the house. The safe meeting point is upstairs, reached via the stairs.');
 
-// Author-supplied simulation script, revised 30.11.2026. The five German
-// actions retain the supplied wording and order. See docs/SCENARIO_REVIEW.md.
+// Author-supplied simulation scripts with subsequent requested revisions.
+// Both scenarios include clothing as step two. See docs/SCENARIO_REVIEW.md.
 export const scenarios: Scenario[] = [
   {
     id: 'landslide', number: '01', name: t('Erdrutsch', 'Landslide'), illustration: 'landslide',
@@ -41,7 +42,7 @@ export const scenarios: Scenario[] = [
         t('Befolgen Sie unbedingt die Anweisungen der Einsatzkräfte.', 'Follow the instructions of emergency responders.')
       ]
     },
-    steps: [belongings, { id: 'clothing', illustration: 'clothing', title: t('Zieh deine Schuhe und Jacke an', 'Put on your shoes and jacket'), explanation: noExplanation }, leave, { ...route, title: t('Gehe die Treppe hoch zum Treffpunkt', 'Go upstairs to the meeting point'), explanation: noExplanation }, wait]
+    steps: [belongings, clothing, leave, { ...route, title: t('Gehe die Treppe hoch zum Treffpunkt', 'Go upstairs to the meeting point'), explanation: noExplanation }, wait]
   },
   {
     id: 'flood', number: '02', name: t('Hochwasser', 'Flood'), illustration: 'flood',
@@ -67,6 +68,6 @@ export const scenarios: Scenario[] = [
         t('Befolgen Sie unbedingt die Anweisungen der Rettungskräfte.', 'Follow the instructions of rescue teams.')
       ]
     },
-    steps: [belongings, { id: 'basement', illustration: 'basement', title: t('Vermeide den Keller.', 'Avoid the basement.'), explanation: t('(Wasser und Strom sind gefährlich.)', '(Water and electricity are dangerous.)') }, leave, route, wait]
+    steps: [belongings, clothing, { id: 'basement', illustration: 'basement', title: t('Vermeide den Keller.', 'Avoid the basement.'), explanation: t('(Wasser und Strom sind gefährlich.)', '(Water and electricity are dangerous.)') }, leave, route, wait]
   }
 ];
