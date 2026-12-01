@@ -17,10 +17,10 @@ The German action wording and order follow the user's supplied text. English tra
 | 1 | Nimm dein Handy, deinen Ausweis und deine Medikamente | Nimm dein Handy, deinen Ausweis und deine Medikamente |
 | 2 | Zieh deine Schuhe und Jacke an | Vermeide den Keller. (Wasser und Strom sind gefährlich.) |
 | 3 | Verlasse das Haus | Verlasse das Haus |
-| 4 | Gehe zu diesem Ort, with the classroom map | Gehe zu diesem Ort, with the classroom map |
+| 4 | Gehe die Treppe hoch zum Treffpunkt, with the classroom map | Gehe zu diesem Ort, with the classroom map |
 | 5 | Bleibe am Treffpunkt. Gehe nicht ins Haus zurück bis alles sicher ist. | Bleibe am Treffpunkt. Gehe nicht ins Haus zurück bis alles sicher ist. |
 
-There are no extra lateral-movement, upstairs-refuge, circuit-breaker or emergency-call screens. Step 5's second sentence and flood step 2's parenthetical explanation appear beneath the primary instruction. Step 4 now adds “Gehe die Treppe hoch zum Treffpunkt.” / “Go upstairs to the meeting point.” in both scenarios to clarify the corrected destination. The warning screens no longer display the “Vor dem Start / Before you start” box.
+There are no extra lateral-movement, upstairs-refuge, circuit-breaker or emergency-call screens. Step 5's second sentence and flood step 2's parenthetical explanation appear beneath the primary instruction. At the author's request, Erdrutsch step 4 now uses “Gehe die Treppe hoch zum Treffpunkt” / “Go upstairs to the meeting point” as its title, with no explanation beneath it. Hochwasser retains “Gehe zu diesem Ort” and its upstairs explanation. The warning screens no longer display the “Vor dem Start / Before you start” box.
 
 ## Classroom map
 

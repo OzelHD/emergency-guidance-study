@@ -41,7 +41,7 @@ export const scenarios: Scenario[] = [
         t('Befolgen Sie unbedingt die Anweisungen der Einsatzkräfte.', 'Follow the instructions of emergency responders.')
       ]
     },
-    steps: [belongings, { id: 'clothing', illustration: 'clothing', title: t('Zieh deine Schuhe und Jacke an', 'Put on your shoes and jacket'), explanation: noExplanation }, leave, route, wait]
+    steps: [belongings, { id: 'clothing', illustration: 'clothing', title: t('Zieh deine Schuhe und Jacke an', 'Put on your shoes and jacket'), explanation: noExplanation }, leave, { ...route, title: t('Gehe die Treppe hoch zum Treffpunkt', 'Go upstairs to the meeting point'), explanation: noExplanation }, wait]
   },
   {
     id: 'flood', number: '02', name: t('Hochwasser', 'Flood'), illustration: 'flood',

@@ -128,13 +128,13 @@ test('content is bilingual, has unique IDs and no actionable call links', () => 
 
 test('the five German actions match the supplied classroom scripts exactly', () => {
   const shared = ['Nimm dein Handy, deinen Ausweis und deine Medikamente', 'Verlasse das Haus', 'Gehe zu diesem Ort', 'Bleibe am Treffpunkt.'];
-  assert.deepEqual(scenarios[0].steps.map(s => s.title.de), [shared[0], 'Zieh deine Schuhe und Jacke an', ...shared.slice(1)]);
+  assert.deepEqual(scenarios[0].steps.map(s => s.title.de), [shared[0], 'Zieh deine Schuhe und Jacke an', shared[1], 'Gehe die Treppe hoch zum Treffpunkt', shared[3]]);
   assert.deepEqual(scenarios[1].steps.map(s => s.title.de), [shared[0], 'Vermeide den Keller.', ...shared.slice(1)]);
   for (const scenario of scenarios) {
     assert.equal(scenario.steps[3].map, true);
     assert.equal(scenario.steps[4].explanation.de, 'Gehe nicht ins Haus zurück bis alles sicher ist.');
     assert.equal(scenario.steps.filter(s => s.map).length, 1);
-    assert.equal(scenario.steps[3].explanation.de, 'Gehe die Treppe hoch zum Treffpunkt.');
+    assert.equal(scenario.steps[3].explanation.de, scenario.id === 'landslide' ? '' : 'Gehe die Treppe hoch zum Treffpunkt.');
     assert.ok(studyMaps[scenario.id].description.de.includes('Treppe hoch'));
   }
   assert.equal(scenarios[1].steps[1].explanation.de, '(Wasser und Strom sind gefährlich.)');
